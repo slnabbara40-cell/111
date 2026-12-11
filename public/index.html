@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>شات سريع</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11l-8 8a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4 10-11"/></symbol>
+  <symbol id="i-checks" viewBox="0 0 24 24"><path d="M2 13l4 4L16 6M11 16l1 1L22 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></symbol>
+</svg>
+
+<section id="lobby">
+  <form id="form" class="card">
+    <div class="logo">⚡</div>
+    <h1 data-t="app"></h1>
+    <select class="lang"></select>
+    <div class="tabs">
+      <button type="button" data-mode="join" class="on" data-t="join"></button>
+      <button type="button" data-mode="create" data-t="create"></button>
+    </div>
+    <input id="name" data-p="name" maxlength="24" required>
+    <input id="room" data-p="room" minlength="2" maxlength="30" required>
+    <input id="pass" type="password" data-p="password" minlength="4" maxlength="100" required>
+    <button id="go" class="primary"><span></span></button>
+    <div id="err"></div>
+    <div id="recent"></div>
+  </form>
+</section>
+
+<section id="chat" hidden>
+  <header>
+    <button class="icon" id="leave"><svg class="i"><use href="#i-exit"/></svg></button>
+    <div class="avatar" id="roomAvatar"></div>
+    <div class="title"><b id="title"></b><small id="sub"></small></div>
+    <div id="signal" title="ping"><i></i><i></i><i></i><i></i><small></small></div>
+    <button class="icon" id="searchBtn"><svg class="i"><use href="#i-search"/></svg></button>
+    <button class="icon" id="settingsBtn"><svg class="i"><use href="#i-gear"/></svg></button>
+  </header>
+  <input id="search" data-p="search" hidden>
+  <div id="pinbar" hidden><svg class="i"><use href="#i-pin"/></svg><span></span></div>
+  <div id="list"></div>
+  <button id="bottom" class="fab" hidden><svg class="i"><use href="#i-down"/></svg><b></b></button>
+  <div id="context" hidden><span></span><button class="icon" id="contextX"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div id="emojis" hidden></div>
+  <footer id="composer">
+    <button class="icon" id="emojiBtn"><svg class="i"><use href="#i-smile"/></svg></button>
+    <button class="icon" id="attach"><svg class="i"><use href="#i-clip"/></svg></button>
+    <input id="file" type="file" multiple hidden>
+    <textarea id="text" data-p="type" maxlength="4000" rows="1"></textarea>
+    <button class="round" id="action"><svg class="i"><use href="#i-mic"/></svg></button>
+  </footer>
+  <footer id="recorder" hidden>
+    <button class="icon danger" id="recCancel"><svg class="i"><use href="#i-trash"/></svg></button>
+    <span class="dot"></span><span id="recTime">0:00</span>
+    <canvas id="live" height="40"></canvas>
+    <button class="round" id="recSend"><svg class="i"><use href="#i-send"/></svg></button>
+  </footer>
+</section>
+
+<aside id="panel" hidden>
+  <div class="sheet">
+    <header><b data-t="settings"></b><button class="icon" id="panelX"><svg class="i"><use href="#i-x"/></svg></button></header>
+    <div id="panelBody"></div>
+  </div>
+</aside>
+<div id="menu" hidden><div></div></div>
+<div id="viewer" hidden><img alt=""></div>
+<div id="toast" hidden></div>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

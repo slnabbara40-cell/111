@@ -1,0 +1,7 @@
+{
+  "name": "Fast Chat",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "Chat", "onAutoForward": "notify" } },
+  "postCreateCommand": "npm install"
+}
